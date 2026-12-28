@@ -1,13 +1,21 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "wooden-peg",
   "title": "Wooden peg",
   "description": "An adjustable whittled wooden peg for Blender: tent pegs, stakes and markers.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wooden-peg",
+  "tags": [
+    "camping",
+    "peg",
+    "stake",
+    "tent",
+    "wood"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   }
