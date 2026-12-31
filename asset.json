@@ -1,22 +1,120 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wooden-peg",
   "title": "Wooden peg",
   "description": "An adjustable whittled wooden peg for Blender: tent pegs, stakes and markers.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wooden-peg",
-  "tags": [
-    "camping",
-    "peg",
-    "stake",
-    "tent",
-    "wood"
-  ],
+  "tags": ["camping", "peg", "stake", "tent", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "peg-300-a", "name": "Peg 300 A", "offer": {"kind": "node_group", "name": "Wooden peg"}, "settings": {"Seed": 1}},
+    {
+      "id": "peg-300-b",
+      "name": "Peg 300 B",
+      "offer": {"kind": "node_group", "name": "Wooden peg"},
+      "settings": {"Seed": 2, "Length": 0.29, "Thickness": 0.031, "Bend": 0.6}
+    },
+    {
+      "id": "peg-300-c",
+      "name": "Peg 300 C",
+      "offer": {"kind": "node_group", "name": "Wooden peg"},
+      "settings": {"Seed": 3, "Length": 0.31, "Thickness": 0.026, "Hammered": 0.8}
+    },
+    {
+      "id": "small-peg-180",
+      "name": "Small peg 180",
+      "offer": {"kind": "node_group", "name": "Wooden peg"},
+      "settings": {"Seed": 4, "Length": 0.18, "Thickness": 0.017, "Above ground": 0.06, "Notch height": 0.022}
+    },
+    {
+      "id": "stake-600",
+      "name": "Stake 600",
+      "offer": {"kind": "node_group", "name": "Wooden peg"},
+      "settings": {"Seed": 5, "Length": 0.6, "Thickness": 0.045, "Above ground": 0.35, "Notch": 0.0, "Point": 0.3, "Hammered": 0.9}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Wooden peg",
+        "kind": "node_group",
+        "file": "Wooden peg.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.3, "min": 0.03, "max": 3.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.028, "min": 0.005, "max": 0.4},
+          {
+            "name": "Above ground",
+            "type": "number",
+            "unit": "m",
+            "default": 0.1,
+            "min": 0.0,
+            "max": 3.0,
+            "description": "How much is above the origin"
+          },
+          {
+            "name": "Point",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much of the length is sharpened"
+          },
+          {
+            "name": "Notch",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.42,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "How deep the notch is. It faces +X"
+          },
+          {
+            "name": "Notch height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.035,
+            "min": 0.005,
+            "max": 1.0,
+            "description": "Down from the top"
+          },
+          {
+            "name": "Knife marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.7,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is a smooth, round stick"
+          },
+          {"name": "Bend", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Hammered",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How battered the top is"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different peg for each number"}
+        ],
+        "slots": ["Wood", "End grain"],
+        "attributes": ["UVMap", "cavity", "grime", "wear"]
+      },
+      {"name": "Wooden peg", "kind": "object", "file": "Wooden peg.blend"}
+    ]
   }
 }
